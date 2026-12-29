@@ -76,6 +76,17 @@ if ($NoPush) {
 }
 
 # Step 5: Push to GitHub main branch (triggers VPS webhook auto-deploy)
+# Sanitize malformed process-level proxy env vars (e.g. Markdown link pasted into HTTP_PROXY/HTTPS_PROXY)
+foreach ($proxyVar in @("HTTP_PROXY", "HTTPS_PROXY")) {
+    $val = [Environment]::GetEnvironmentVariable($proxyVar, "Process")
+    if (-not [string]::IsNullOrWhiteSpace($val)) {
+        if ($val.TrimStart().StartsWith("[") -or ($val -notmatch '^(https?|socks5h?|socks4a?)://')) {
+            Write-Host "[WARN] Ignoring malformed $proxyVar value: $val" -ForegroundColor Yellow
+            [Environment]::SetEnvironmentVariable($proxyVar, $null, "Process")
+        }
+    }
+}
+
 Write-Host "==> Pushing to origin/main..." -ForegroundColor Yellow
 & git push origin main
 if ($LASTEXITCODE -ne 0) {
