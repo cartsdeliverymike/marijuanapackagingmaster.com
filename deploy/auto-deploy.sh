@@ -14,6 +14,8 @@ BACKUP_ROOT="${REPO_DIR}/deploy/backups"
 LOCK_FILE="${REPO_DIR}/deploy/.deploy.lock"
 BRANCH="${1:-${DEPLOY_BRANCH:-main}}"
 PM2_TARGET="${PM2_APP_NAME:-all}"
+SYSTEMD_SERVICE="${SYSTEMD_SERVICE:-mpm-portal.service}"
+BACKUP_UPLOADS="${BACKUP_UPLOADS:-0}"
 START_EPOCH="$(date +%s)"
 
 mkdir -p "${REPO_DIR}/deploy" "${BACKUP_ROOT}" "${REPO_DIR}/data" "${REPO_DIR}/public/uploads" "${REPO_DIR}/storage"
@@ -64,9 +66,11 @@ if [ -d "${REPO_DIR}/data" ] && [ "$(ls -A "${REPO_DIR}/data" 2>/dev/null || tru
   log "Backed up data/ -> ${BACKUP_DIR}/data"
 fi
 
-if [ -d "${REPO_DIR}/public/uploads" ] && [ "$(ls -A "${REPO_DIR}/public/uploads" 2>/dev/null || true)" ]; then
+if [ "${BACKUP_UPLOADS}" = "1" ] && [ -d "${REPO_DIR}/public/uploads" ] && [ "$(ls -A "${REPO_DIR}/public/uploads" 2>/dev/null || true)" ]; then
   cp -a "${REPO_DIR}/public/uploads" "${BACKUP_DIR}/uploads"
   log "Backed up public/uploads/ -> ${BACKUP_DIR}/uploads"
+else
+  log "Skipping public/uploads/ snapshot (preserved untouched via .gitignore; set BACKUP_UPLOADS=1 to snapshot)."
 fi
 
 # Keep only the latest 10 backup snapshots
@@ -110,9 +114,25 @@ npm run build >>"${LOG_FILE}" 2>&1
 mkdir -p "${REPO_DIR}/data" "${REPO_DIR}/public/uploads" "${REPO_DIR}/storage"
 
 # ------------------------------------------------------------------------------
-# Step 4: Graceful zero-downtime PM2 reload
+# Step 4: Restart systemd service (preferred) or reload PM2 fallback
 # ------------------------------------------------------------------------------
-if command -v pm2 >/dev/null 2>&1; then
+if command -v systemctl >/dev/null 2>&1 && (systemctl is-active --quiet "${SYSTEMD_SERVICE}" || systemctl list-unit-files "${SYSTEMD_SERVICE}" 2>/dev/null | grep -q "${SYSTEMD_SERVICE}"); then
+  log "Restarting systemd service (${SYSTEMD_SERVICE})..."
+  if [ "$(id -u)" -eq 0 ]; then
+    systemctl restart "${SYSTEMD_SERVICE}" >>"${LOG_FILE}" 2>&1
+  elif sudo -n systemctl restart "${SYSTEMD_SERVICE}" >>"${LOG_FILE}" 2>&1; then
+    true
+  else
+    log "WARNING: Could not restart ${SYSTEMD_SERVICE} without password. Configure /etc/sudoers.d/mpm-portal-deploy or run webhook service as root."
+    exit 1
+  fi
+  if systemctl is-active --quiet "${SYSTEMD_SERVICE}"; then
+    log "systemd service ${SYSTEMD_SERVICE} is active."
+  else
+    log "ERROR: systemd service ${SYSTEMD_SERVICE} failed to become active."
+    exit 1
+  fi
+elif command -v pm2 >/dev/null 2>&1; then
   if [ -n "$(pm2 pid all 2>/dev/null || true)" ]; then
     log "Reloading PM2 processes (${PM2_TARGET})..."
     pm2 reload "${PM2_TARGET}" --update-env >>"${LOG_FILE}" 2>&1
@@ -122,7 +142,7 @@ if command -v pm2 >/dev/null 2>&1; then
   fi
   pm2 save >>"${LOG_FILE}" 2>&1 || true
 else
-  log "WARNING: pm2 command not found in PATH. Build succeeded, skipped PM2 reload."
+  log "WARNING: Neither systemd (${SYSTEMD_SERVICE}) nor pm2 found. Build succeeded, skipped service restart."
 fi
 
 END_EPOCH="$(date +%s)"
