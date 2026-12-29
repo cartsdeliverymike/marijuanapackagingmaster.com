@@ -1,0 +1,111 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #F5F2EB;
+    color: #1C1E21;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-weight: 400;
+    line-height: 1.6;
+    background-color: #F5F2EB;
+    color: #1C1E21;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    letter-spacing: -0.02em;
+    font-weight: 700;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+}
+
+.btn-gold-foil {
+  background-image: linear-gradient(135deg, #DFC27C 0%, #C5A059 55%, #A67E35 100%);
+  color: #0F241D;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 10px 28px -8px rgba(197, 160, 89, 0.42);
+}
+
+.btn-gold-foil:hover {
+  filter: brightness(1.06);
+}
+
+.product-gold-glow {
+  background: radial-gradient(
+    circle at 50% 48%,
+    rgba(223, 189, 105, 0.34) 0%,
+    rgba(184, 134, 11, 0.14) 45%,
+    rgba(11, 13, 14, 0) 74%
+  );
+}
+
+.blueprint-grid {
+  background-color: #0B0D0E;
+  background-image:
+    linear-gradient(to right, rgba(212, 175, 55, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(212, 175, 55, 0.08) 1px, transparent 1px),
+    linear-gradient(to right, rgba(212, 175, 55, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(212, 175, 55, 0.03) 1px, transparent 1px);
+  background-size: 64px 64px, 64px 64px, 16px 16px, 16px 16px;
+}
+
+.luxury-paper-bg {
+  background-color: #F5F2EB;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='cottonNoise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.06  0 0 0 0 0.14  0 0 0 0 0.11  0 0 0 0.045 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23cottonNoise)'/%3E%3C/svg%3E"),
+    linear-gradient(to right, rgba(15, 36, 29, 0.024) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 36, 29, 0.024) 1px, transparent 1px);
+  background-size: 220px 220px, 6px 6px, 6px 6px;
+}
+
+.hemp-grain {
+  background-color: #FCFBF7;
+  background-image: radial-gradient(rgba(15, 36, 29, 0.035) 0.75px, transparent 0.75px);
+  background-size: 12px 12px;
+}
+
+/* Custom range slider */
+input[type='range'].cad-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type='range'].cad-slider::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+  background: #D8D1C2;
+}
+
+input[type='range'].cad-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 18px;
+  width: 18px;
+  border-radius: 999px;
+  background: #C5A059;
+  border: 2px solid #0F241D;
+  margin-top: -6px;
+  box-shadow: 0 0 0 3px rgba(197, 160, 89, 0.28);
+}
+
+input[type='range'].cad-slider-dark::-webkit-slider-runnable-track {
+  background: #262B32;
+}

@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+# AI Search & LLM Index
+# See https://marijuanapackagingmaster.com/llms.txt
+Sitemap: https://marijuanapackagingmaster.com/sitemap.xml

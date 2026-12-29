@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.env
+.env.local
+.env.*.local
+.env*.txt
+data/*
+!data/.gitkeep
+public/uploads/*
+!public/uploads/.gitkeep
+storage/*
+!storage/.gitkeep
+deploy/deploy.log
+deploy/pm2-*.log
+deploy/backups/
+deploy/.deploy.lock
+*.tsbuildinfo
