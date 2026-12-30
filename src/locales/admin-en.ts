@@ -318,6 +318,8 @@ export const adminEn = {
     visibleBadge: 'Visible',
     hiddenBadge: 'Hidden',
     modules: {
+      headerPersonaSwitcherTitle: 'Header Buyer Switcher (Brand Owners / Wholesale)',
+      headerPersonaSwitcherDesc: 'Top-right Brand Owners & Wholesale persona toggle buttons in the navigation bar',
       retailRigidTitle: 'Retail & Rigid Boxes Section',
       retailRigidDesc: 'Folding cartons, two-piece rigid gift boxes & POP displays showcase',
       crPackagingTitle: 'Certified CR Packaging Section',

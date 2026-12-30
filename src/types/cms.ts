@@ -8,6 +8,7 @@ export type InquiryStatus = 'new' | 'quoted' | 'sample_sent' | 'won' | 'archived
 export type PublishStatus = 'published' | 'draft';
 
 export interface SectionVisibility {
+  headerPersonaSwitcher: boolean;
   retailRigid: boolean;
   crPackaging: boolean;
   printFinishes: boolean;
@@ -23,6 +24,7 @@ export interface SectionVisibility {
 }
 
 export const DEFAULT_SECTION_VISIBILITY: SectionVisibility = {
+  headerPersonaSwitcher: true,
   retailRigid: true,
   crPackaging: true,
   printFinishes: true,

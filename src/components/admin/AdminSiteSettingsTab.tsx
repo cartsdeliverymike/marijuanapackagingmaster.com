@@ -429,6 +429,11 @@ export const AdminSiteSettingsTab: React.FC<AdminSiteSettingsTabProps> = ({
           {(
             [
               {
+                key: 'headerPersonaSwitcher',
+                title: t.siteSettings.modules.headerPersonaSwitcherTitle,
+                desc: t.siteSettings.modules.headerPersonaSwitcherDesc,
+              },
+              {
                 key: 'retailRigid',
                 title: t.siteSettings.modules.retailRigidTitle,
                 desc: t.siteSettings.modules.retailRigidDesc,

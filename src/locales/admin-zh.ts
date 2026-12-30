@@ -316,6 +316,8 @@ export const adminZh: AdminDict = {
     visibleBadge: '已显示 (Visible)',
     hiddenBadge: '已隐藏 (Hidden)',
     modules: {
+      headerPersonaSwitcherTitle: '顶部导航身份切换按钮 (Brand Owners / Wholesale)',
+      headerPersonaSwitcherDesc: '官网顶部导航栏右侧的 Brand Owners 与 Wholesale 切换按钮组',
       retailRigidTitle: '常规零售与精品硬盒专区 (Retail & Rigid)',
       retailRigidDesc: '折叠彩盒、天地盖硬盒、陈列盒卡片展示区与导航入口',
       crPackagingTitle: '认证防儿童开启专区 (CR Packaging Section)',

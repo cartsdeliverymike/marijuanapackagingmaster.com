@@ -845,6 +845,7 @@ export const SEED_SITE_SETTINGS = {
     },
   ],
   sectionVisibility: {
+    headerPersonaSwitcher: true,
     retailRigid: true,
     crPackaging: true,
     printFinishes: true,

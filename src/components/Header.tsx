@@ -21,6 +21,7 @@ export const Header: React.FC<HeaderProps> = ({
   onPersonaChange,
   onOpenDrawer,
 }) => {
+  const showPersonaSwitcher = sectionVisibility?.headerPersonaSwitcher !== false;
   const showRetail = sectionVisibility?.retailRigid !== false;
   const showCr = sectionVisibility?.crPackaging !== false;
   const showPrintOrLab =
@@ -98,44 +99,46 @@ export const Header: React.FC<HeaderProps> = ({
 
         {/* Persona Switcher & Primary Brushed Gold Action */}
         <div className="flex shrink-0 items-center gap-2 whitespace-nowrap">
-          <div
-            role="group"
-            aria-label="Buyer Persona Switcher"
-            className="flex items-center rounded-lg border border-[#D4AF37]/25 bg-[#16191D] p-0.5"
-          >
-            <button
-              type="button"
-              onClick={() => onPersonaChange('brand')}
-              className={`flex items-center gap-1 rounded-md px-2 py-1.5 text-[11px] font-semibold transition-all ${
-                persona === 'brand'
-                  ? 'bg-gradient-to-r from-[#DFBD69] to-[#B8860B] text-[#0B0D0E] shadow-sm'
-                  : 'text-zinc-300 hover:text-white'
-              }`}
+          {showPersonaSwitcher && (
+            <div
+              role="group"
+              aria-label="Buyer Persona Switcher"
+              className="flex items-center rounded-lg border border-[#D4AF37]/25 bg-[#16191D] p-0.5"
             >
-              <Sparkles
-                className={`h-3 w-3 ${persona === 'brand' ? 'text-[#0B0D0E]' : 'text-[#DFBD69]'}`}
-              />
-              <span className="hidden sm:inline">Brand Owners</span>
-              <span className="sm:hidden">Brand</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => onPersonaChange('distributor')}
-              className={`flex items-center gap-1 rounded-md px-2 py-1.5 text-[11px] font-semibold transition-all ${
-                persona === 'distributor'
-                  ? 'bg-gradient-to-r from-[#DFBD69] to-[#B8860B] text-[#0B0D0E] shadow-sm'
-                  : 'text-zinc-300 hover:text-white'
-              }`}
-            >
-              <Building2
-                className={`h-3 w-3 ${
-                  persona === 'distributor' ? 'text-[#0B0D0E]' : 'text-[#DFBD69]'
+              <button
+                type="button"
+                onClick={() => onPersonaChange('brand')}
+                className={`flex items-center gap-1 rounded-md px-2 py-1.5 text-[11px] font-semibold transition-all ${
+                  persona === 'brand'
+                    ? 'bg-gradient-to-r from-[#DFBD69] to-[#B8860B] text-[#0B0D0E] shadow-sm'
+                    : 'text-zinc-300 hover:text-white'
                 }`}
-              />
-              <span className="hidden sm:inline">Wholesale</span>
-              <span className="sm:hidden">Bulk</span>
-            </button>
-          </div>
+              >
+                <Sparkles
+                  className={`h-3 w-3 ${persona === 'brand' ? 'text-[#0B0D0E]' : 'text-[#DFBD69]'}`}
+                />
+                <span className="hidden sm:inline">Brand Owners</span>
+                <span className="sm:hidden">Brand</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => onPersonaChange('distributor')}
+                className={`flex items-center gap-1 rounded-md px-2 py-1.5 text-[11px] font-semibold transition-all ${
+                  persona === 'distributor'
+                    ? 'bg-gradient-to-r from-[#DFBD69] to-[#B8860B] text-[#0B0D0E] shadow-sm'
+                    : 'text-zinc-300 hover:text-white'
+                }`}
+              >
+                <Building2
+                  className={`h-3 w-3 ${
+                    persona === 'distributor' ? 'text-[#0B0D0E]' : 'text-[#DFBD69]'
+                  }`}
+                />
+                <span className="hidden sm:inline">Wholesale</span>
+                <span className="sm:hidden">Bulk</span>
+              </button>
+            </div>
+          )}
 
           <button
             type="button"

@@ -862,6 +862,7 @@ function normalizeSiteSettings(raw = {}) {
     sectionVisibility: (() => {
       const vis = raw.sectionVisibility || raw.section_visibility || {};
       return {
+        headerPersonaSwitcher: vis.headerPersonaSwitcher !== false,
         retailRigid: vis.retailRigid !== false,
         crPackaging: vis.crPackaging !== false,
         printFinishes: vis.printFinishes !== false,
